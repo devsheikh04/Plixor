@@ -25,12 +25,14 @@ if db_url.startswith("sqlite"):
     )
 else:
     engine = create_async_engine(
-        db_url,
-        echo=settings.ENVIRONMENT == "development",
-        pool_pre_ping=True,
-        pool_size=10,
-        max_overflow=20,
-    )
+    db_url,
+    echo=settings.ENVIRONMENT == "development",
+    pool_pre_ping=True,
+    pool_size=10,
+    max_overflow=20,
+    connect_args={"ssl": "require"},
+)
+
 
 AsyncSessionLocal = async_sessionmaker(
     engine,
